@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Enquiry - Satyam International</title>
+    <style>
+        /* --- 1. SETUP & VARS --- */
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap');
+
+        :root {
+            --c-dark: #002b1f;
+            --c-green: #00704A;
+            --c-light: #009B72;
+            --c-yellow: #EAE600;
+            --c-red: #D71920;
+            --c-white: #ffffff;
+            --c-gray-bg: #f4f7f6;
+            --ease-custom: cubic-bezier(0.2, 0.6, 0.35, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--c-gray-bg);
+            color: #1a1a1a;
+            padding-top: 80px;
+            overflow-x: hidden;
+        }
+
+        /* --- 2. HEADER --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; height: 80px; padding: 0 50px;
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+            background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .logo { font-weight: 900; font-size: 1.2rem; color: var(--c-dark); display: flex; gap: 10px; align-items: center; text-decoration: none; }
+        .logo svg { width: 30px; fill: currentColor; }
+        
+        .nav-links { display: flex; gap: 20px; }
+        .btn { padding: 12px 26px; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 0.95rem; transition: transform 0.2s; }
+        .btn-link { color: var(--c-dark); background: transparent; }
+        .btn-cta { background: var(--c-yellow); color: var(--c-dark); }
+        .btn-cta:hover { transform: scale(1.05); }
+
+        /* --- 3. PARALLAX HERO --- */
+        .page-header {
+            background-color: var(--c-dark);
+            color: white;
+            text-align: center;
+            padding: 120px 20px 180px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .header-content { position: relative; z-index: 2; }
+        .page-header h1 { font-size: 4rem; font-weight: 900; margin-bottom: 15px; }
+        .page-header p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+        /* Parallax Elements */
+        .parallax-item { position: absolute; pointer-events: none; transition: transform 0.1s linear; }
+        
+        /* Blobs */
+        .bg-blob { border-radius: 50%; opacity: 0.15; filter: blur(50px); }
+        .blob-1 { width: 400px; height: 400px; background: var(--c-yellow); top: -100px; left: -100px; }
+        .blob-2 { width: 500px; height: 500px; background: var(--c-green); bottom: -150px; right: -150px; }
+
+        /* Floating Icons */
+        .float-icon { color: rgba(255,255,255,0.1); font-weight: 900; z-index: 1; }
+
+        /* --- 4. FACILITIES GRID SECTION (From Image 1) --- */
+        .section-facilities {
+            padding: 100px 20px;
+            background: var(--c-gray-bg);
+            position: relative;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        /* Moving shapes behind grid */
+        .grid-bg-shape {
+            position: absolute; border-radius: 50%; z-index: 0; pointer-events: none;
+            transition: transform 0.1s linear;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        /* Connecting Line SVG */
+        .step-path-svg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            z-index: 0; pointer-events: none;
+        }
+        .step-path-svg path {
+            fill: none; stroke: var(--c-green); stroke-width: 2; opacity: 0.2;
+            stroke-dasharray: 10; 
+        }
+
+        .fac-card {
+            background: var(--c-green); color: white;
+            padding: 30px; min-height: 240px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            position: relative; z-index: 1;
+            transition: transform 0.1s linear; /* Smooth Parallax */
+            will-change: transform;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+        }
+        
+        .fac-card:hover { 
+            transform: translateY(-10px) scale(1.02) !important; /* Override parallax on hover */
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .fac-card.yellow { background: var(--c-yellow); color: var(--c-dark); }
+        .fac-card.red { background: var(--c-red); }
+
+        .fac-num { font-size: 3rem; opacity: 0.3; font-weight: 900; margin-bottom: 10px; line-height: 1; }
+        .fac-title { font-size: 1.4rem; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+        .fac-desc { font-size: 0.95rem; opacity: 0.9; font-weight: 400; line-height: 1.4; }
+
+        /* --- 5. PARALLAX VISUAL BREAK --- */
+        .parallax-break {
+            height: 400px;
+            background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-attachment: fixed; /* CSS Parallax */
+            background-position: center;
+            background-size: cover;
+            position: relative;
+            margin-bottom: -150px; /* Increased overlap */
+            z-index: 1;
+        }
+        .parallax-overlay {
+            position: absolute; top:0; left:0; width:100%; height:100%;
+            background: linear-gradient(to bottom, rgba(0, 43, 31, 0.926), rgba(0,43,31,0.9));
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .parallax-text {
+            color: white; font-size: 3rem; font-weight: 900; letter-spacing: 2px;
+            text-align: center; text-transform: uppercase;
+        }
+
+        /* --- 6. FORM CONTAINER --- */
+        .form-container {
+            max-width: 900px;
+            margin: 0 auto 80px;
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 30px 80px rgba(0, 43, 31, 0.15);
+            position: relative;
+            z-index: 10; /* Sit on top */
+            border-top: 8px solid var(--c-yellow);
+        }
+
+        /* Floating parallax shapes behind form */
+        .form-bg-shape {
+            position: absolute; border-radius: 50%; z-index: -1;
+            transition: transform 0.1s linear;
+        }
+
+        /* --- 7. FORM SECTIONS --- */
+        .form-section { margin-bottom: 45px; }
+        
+        .section-header {
+            display: flex; align-items: center; gap: 15px;
+            margin-bottom: 25px; padding-bottom: 15px; border-bottom: 2px dashed #eee;
+        }
+
+        .section-icon {
+            width: 50px; height: 50px; border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.4rem; color: white; font-weight: bold;
+        }
+        .icon-student { background: var(--c-yellow); color: var(--c-dark); }
+        .icon-academic { background: var(--c-dark); }
+        .icon-parent { background: var(--c-green); }
+        .icon-address { background: var(--c-red); }
+
+        .section-title { font-size: 1.5rem; font-weight: 800; color: var(--c-dark); }
+
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+        .full-width { grid-column: span 2; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        label { font-weight: 700; font-size: 0.95rem; color: #444; }
+        
+        input, select, textarea {
+            padding: 16px 20px; border-radius: 8px; border: 2px solid #eee;
+            font-family: inherit; font-size: 1rem; transition: all 0.3s ease; background-color: #fcfcfc;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: var(--c-green); background-color: white;
+            box-shadow: 0 4px 15px rgba(0, 112, 74, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%; padding: 22px;
+            background: linear-gradient(135deg, var(--c-green), var(--c-dark));
+            color: white; font-size: 1.3rem; font-weight: 800; border: none;
+            border-radius: 50px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .submit-btn:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0, 43, 31, 0.3); }
+
+        /* --- 8. FOOTER (Dark Green Strip like Image 2) --- */
+        .school-footer {
+            background-color: var(--c-dark);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 20;
+            border-top: 4px solid var(--c-green);
+        }
+        .school-footer span { margin: 0 10px; }
+
+        /* --- MOBILE --- */
+        @media (max-width: 900px) {
+            nav { padding: 0 20px; }
+            .nav-links { display: none; }
+            .facilities-grid { grid-template-columns: 1fr 1fr; }
+            .form-container { padding: 30px 20px; width: 90%; margin-bottom: 50px; }
+            .input-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .page-header h1 { font-size: 2.5rem; }
+            .parallax-break { background-attachment: scroll; } 
+            .fac-card { transform: none !important; margin-bottom: 10px; } /* Disable card parallax on mobile */
+        }
+        @media (max-width: 600px) {
+            .facilities-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            Satyam International
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="btn btn-link">Home</a>
+            <a href="contact-us.html" class="btn btn-cta">Contact Us</a>
+        </div>
+    </nav>
+
+    <header class="page-header" id="parallaxHeader">
+        <div class="parallax-item bg-blob blob-1" data-speed="0.2"></div>
+        <div class="parallax-item bg-blob blob-2" data-speed="-0.2"></div>
+        <div class="parallax-item float-icon" data-speed="0.1" style="font-size: 6rem; top: 15%; left: 10%;">✎</div>
+        <div class="parallax-item float-icon" data-speed="-0.15" style="font-size: 8rem; top: 20%; right: 15%;">🎓</div>
+        <div class="parallax-item float-icon" data-speed="0.05" style="font-size: 5rem; bottom: 30%; left: 30%;">🌍</div>
+        <div class="parallax-item float-icon" data-speed="-0.08" style="font-size: 4rem; bottom: 40%; right: 30%;">⚛</div>
+
+        <div class="header-content">
+            <h1>Join Our Family</h1>
+            <p>Take the first step towards a brilliant future. Explore our world-class facilities below.</p>
+        </div>
+    </header>
+
+    <section class="section-facilities" id="facSection">
+        
+        <div class="grid-bg-shape parallax-grid-layer" data-speed="0.05" style="width: 300px; height: 300px; background: rgba(0,112,74,0.05); top: 10%; left: -50px;"></div>
+        <div class="grid-bg-shape parallax-grid-layer" data-speed="-0.05" style="width: 400px; height: 400px; background: rgba(234,230,0,0.05); bottom: 10%; right: -50px;"></div>
+
+        <div class="container">
+            <div style="text-align:center; margin-bottom:40px;">
+                <h2 style="font-size:2.5rem; color:var(--c-dark); font-weight:900;">Our Passion Drives Innovation</h2>
+                <p style="font-size:1.1rem; color:#555;">Fostering creativity, critical thinking, and physical well-being.</p>
+            </div>
+
+            <div class="facilities-grid">
+                <svg class="step-path-svg"><path d="M150,150 L450,150 L750,350 L1050,350" /></svg>
+
+                <div class="fac-card parallax-card" data-speed="-0.03">
+                    <div class="fac-num">1</div>
+                    <div><div class="fac-title">Chemistry Lab</div><div class="fac-desc">Sparking curiosity through experiments.</div></div>
+                </div>
+                <div class="fac-card parallax-card" data-speed="0.02">
+                    <div class="fac-num">2</div>
+                    <div><div class="fac-title">Computer Lab</div><div class="fac-desc">Learning coding and digital skills.</div></div>
+                </div>
+                <div class="fac-card yellow parallax-card" data-speed="-0.03">
+                    <div class="fac-num">3</div>
+                    <div><div class="fac-title">Active Yoga</div><div class="fac-desc">Balancing mind, body, and soul.</div></div>
+                </div>
+                <div class="fac-card parallax-card" data-speed="0.02">
+                    <div class="fac-num">4</div>
+                    <div><div class="fac-title">Music Lab</div><div class="fac-desc">Exploring creativity through rhythm.</div></div>
+                </div>
+                <div class="fac-card red parallax-card" data-speed="-0.03">
+                    <div class="fac-num">5</div>
+                    <div><div class="fac-title">Guidance</div><div class="fac-desc">Support for academic growth.</div></div>
+                </div>
+                <div class="fac-card parallax-card" data-speed="0.02">
+                    <div class="fac-num">6</div>
+                    <div><div class="fac-title">NCC Cadets</div><div class="fac-desc">Building leadership and discipline.</div></div>
+                </div>
+                <div class="fac-card parallax-card" data-speed="-0.03">
+                    <div class="fac-num">7</div>
+                    <div><div class="fac-title">Play Time</div><div class="fac-desc">Promoting physical well-being.</div></div>
+                </div>
+                <div class="fac-card parallax-card" data-speed="0.02">
+                    <div class="fac-num">8</div>
+                    <div><div class="fac-title">Sports Academy</div><div class="fac-desc">Fostering fitness and teamwork.</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="parallax-break">
+        <div class="parallax-overlay">
+            <div class="parallax-text">Admissions Open 2025-26</div>
+            <p style="color:white; opacity:0.9; margin-top:10px;">Secure your child's future today.</p>
+        </div>
+    </div>
+
+    <div class="form-container" id="formSection">
+        <div class="form-bg-shape parallax-form-layer" data-speed="0.05" style="width:200px; height:200px; background:var(--c-yellow); top:-50px; right:-50px; opacity:0.1;"></div>
+        <div class="form-bg-shape parallax-form-layer" data-speed="-0.05" style="width:150px; height:150px; background:var(--c-green); bottom:-30px; left:-30px; opacity:0.1;"></div>
+
+        <form action="#" method="POST">
+            
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-title">Student Details</div>
+                </div>
+                <div class="input-grid">
+                    <div class="form-group"><label>First Name*</label><input type="text" placeholder="e.g. Rahul" required></div>
+                    <div class="form-group"><label>Last Name*</label><input type="text" placeholder="e.g. Sharma" required></div>
+                    <div class="form-group"><label>Date of Birth*</label><input type="date" required></div>
+                    <div class="form-group">
+                        <label>Gender*</label>
+                        <select><option>Select</option><option>Male</option><option>Female</option></select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-title">Academic Details</div>
+                </div>
+                <div class="input-grid">
+                    <div class="form-group">
+                        <label>Applying For Grade*</label>
+                        <select required>
+                            <option>Select Grade</option>
+                            <option>Nursery</option><option>Kindergarten</option><option>Grade 1</option><option>Grade 6</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Academic Year</label>
+                        <input type="text" value="2025-2026" readonly style="background:#eee; cursor:not-allowed;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-title">Parent Details</div>
+                </div>
+                <div class="input-grid">
+                    <div class="form-group"><label>Parent Name*</label><input type="text" placeholder="Full Name" required></div>
+                    <div class="form-group"><label>Phone Number*</label><input type="tel" placeholder="+91 98765 43210" required></div>
+                    <div class="form-group full-width"><label>Email Address*</label><input type="email" placeholder="example@mail.com" required></div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-header">
+                    <div class="section-title">Address & Comments</div>
+                </div>
+                <div class="input-grid">
+                    <div class="form-group full-width"><label>Address*</label><input type="text" placeholder="Full Address" required></div>
+                    <div class="form-group full-width"><label>Queries?</label><textarea rows="3" placeholder="Message..."></textarea></div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Admission Enquiry 🚀</button>
+        </form>
+    </div>
+
+    <footer class="school-footer">
+        Satyam International © 2025 <span>|</span> Contact 
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const headerItems = document.querySelectorAll('.parallax-item');
+            const formItems = document.querySelectorAll('.parallax-form-layer');
+            const formSection = document.getElementById('formSection');
+            
+            // Facilities Parallax Elements
+            const facSection = document.getElementById('facSection');
+            const facCards = document.querySelectorAll('.parallax-card');
+            const facShapes = document.querySelectorAll('.parallax-grid-layer');
+
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                const winH = window.innerHeight;
+
+                // 1. Header Parallax
+                if (scrollY < winH) {
+                    headerItems.forEach(item => {
+                        const speed = parseFloat(item.getAttribute('data-speed'));
+                        item.style.transform = `translateY(${scrollY * speed}px)`;
+                    });
+                }
+
+                // 2. Facilities Grid Parallax (Cards shift slightly up/down)
+                const facRect = facSection.getBoundingClientRect();
+                if (facRect.top < winH && facRect.bottom > 0 && window.innerWidth > 900) {
+                    // Animate Cards
+                    facCards.forEach(card => {
+                        const speed = parseFloat(card.getAttribute('data-speed'));
+                        const offset = (scrollY - facSection.offsetTop) * speed;
+                        card.style.transform = `translateY(${offset}px)`;
+                    });
+                    // Animate Background Shapes
+                    facShapes.forEach(shape => {
+                        const speed = parseFloat(shape.getAttribute('data-speed'));
+                        const offset = (scrollY - facSection.offsetTop) * speed;
+                        shape.style.transform = `translateY(${offset}px)`;
+                    });
+                }
+
+                // 3. Form Background Parallax (Subtle movement when form is visible)
+                const formRect = formSection.getBoundingClientRect();
+                if (formRect.top < winH && formRect.bottom > 0) {
+                    formItems.forEach(item => {
+                        const speed = parseFloat(item.getAttribute('data-speed'));
+                        const offset = (scrollY - formSection.offsetTop) * speed;
+                        item.style.transform = `translateY(${offset}px)`;
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

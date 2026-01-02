@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Satyam International</title>
+    <style>
+        /* --- 1. SETUP & VARS --- */
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;900&display=swap');
+
+        :root {
+            --c-dark: #002b1f;
+            --c-green: #00704A;
+            --c-light: #009B72;
+            --c-yellow: #EAE600;
+            --c-red: #D71920;
+            --c-white: #ffffff;
+            --c-gray-bg: #f4f7f6;
+            --ease-custom: cubic-bezier(0.2, 0.6, 0.35, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--c-gray-bg);
+            color: #1a1a1a;
+            padding-top: 80px;
+            overflow-x: hidden;
+        }
+
+        /* --- 2. HEADER --- */
+        nav {
+            position: fixed; top: 0; left: 0; width: 100%; height: 80px; padding: 0 50px;
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+            background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .logo { font-weight: 900; font-size: 1.2rem; color: var(--c-dark); display: flex; gap: 10px; align-items: center; text-decoration: none; }
+        .logo svg { width: 30px; fill: currentColor; }
+        
+        .nav-links { display: flex; gap: 20px; }
+        .btn { padding: 12px 26px; border-radius: 50px; font-weight: 700; text-decoration: none; font-size: 0.95rem; transition: transform 0.2s; }
+        .btn-link { color: var(--c-dark); background: transparent; }
+        .btn-cta { background: var(--c-yellow); color: var(--c-dark); }
+        .btn-cta:hover { transform: scale(1.05); }
+
+        /* --- 3. PARALLAX HERO --- */
+        .page-header {
+            background-color: var(--c-dark);
+            color: white;
+            text-align: center;
+            padding: 100px 20px 150px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .header-content { position: relative; z-index: 2; }
+        .page-header h1 { font-size: 4rem; font-weight: 900; margin-bottom: 15px; }
+        .page-header p { font-size: 1.2rem; opacity: 0.9; max-width: 600px; margin: 0 auto; line-height: 1.6; }
+
+        .parallax-item { position: absolute; pointer-events: none; transition: transform 0.1s linear; }
+        .bg-blob { border-radius: 50%; opacity: 0.15; filter: blur(50px); }
+        .blob-1 { width: 400px; height: 400px; background: var(--c-yellow); top: -100px; left: -100px; }
+        .blob-2 { width: 500px; height: 500px; background: var(--c-green); bottom: -150px; right: -150px; }
+        .float-icon { color: rgba(255,255,255,0.1); font-weight: 900; z-index: 1; }
+
+        /* --- 4. CONTACT CONTAINER (Split Layout) --- */
+        .contact-wrapper {
+            max-width: 1200px;
+            margin: -80px auto 100px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr; /* Form is slightly wider */
+            gap: 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* LEFT: MESSAGE BOX */
+        .message-box {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 30px 60px rgba(0, 43, 31, 0.1);
+            border-top: 6px solid var(--c-yellow);
+        }
+
+        .box-title { font-size: 2rem; font-weight: 800; color: var(--c-dark); margin-bottom: 30px; text-align: center; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        label { font-size: 0.9rem; font-weight: 700; color: #555; display: block; margin-bottom: 8px; }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 2px solid #eee;
+            font-family: inherit; font-size: 1rem;
+            background-color: #fcfcfc;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: var(--c-green); background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 112, 74, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%; padding: 18px;
+            background: linear-gradient(135deg, var(--c-green), var(--c-dark));
+            color: white; font-size: 1.1rem; font-weight: 800; border: none;
+            border-radius: 50px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+        .submit-btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0, 43, 31, 0.3); }
+
+        /* RIGHT: MAP BOX */
+        .map-wrapper {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 30px 60px rgba(0, 43, 31, 0.1);
+            height: 100%;
+            min-height: 500px;
+            position: relative;
+            border: 1px solid #eee;
+        }
+
+        .map-frame {
+            width: 100%; height: 100%;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .map-frame iframe { width: 100%; height: 100%; border: 0; filter: grayscale(10%); }
+
+        /* --- 5. FOOTER & PRIVACY LINK --- */
+        .school-footer {
+            background-color: var(--c-dark);
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.95rem;
+            border-top: 4px solid var(--c-green);
+        }
+        
+        .footer-link {
+            color: var(--c-yellow);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 700;
+            margin: 0 10px;
+            transition: opacity 0.2s;
+        }
+        .footer-link:hover { opacity: 0.8; text-decoration: underline; }
+
+        /* --- 6. PRIVACY MODAL (The "Window") --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 43, 31, 0.8); /* Dark Green Overlay */
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active { display: flex; opacity: 1; }
+
+        .modal-window {
+            background: white;
+            width: 100%; max-width: 900px;
+            max-height: 90vh;
+            border-radius: 20px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.5);
+            display: flex; flex-direction: column;
+            overflow: hidden;
+            transform: translateY(50px);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .modal-overlay.active .modal-window { transform: translateY(0); }
+
+        .modal-header {
+            padding: 25px 40px;
+            background: var(--c-gray-bg);
+            border-bottom: 1px solid #eee;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .modal-title { font-size: 1.8rem; font-weight: 900; color: var(--c-dark); }
+        
+        .close-btn {
+            font-size: 2rem; color: #999; cursor: pointer; line-height: 1;
+            transition: color 0.2s;
+        }
+        .close-btn:hover { color: var(--c-red); }
+
+        .modal-body {
+            padding: 40px;
+            overflow-y: auto; /* Scrollable content */
+            color: #444;
+            line-height: 1.7;
+        }
+
+        .modal-section { margin-bottom: 30px; }
+        .modal-h3 { font-size: 1.4rem; font-weight: 800; color: var(--c-green); margin-bottom: 15px; border-left: 4px solid var(--c-yellow); padding-left: 15px; }
+        
+        .check-list { list-style: none; padding: 0; }
+        .check-list li { 
+            margin-bottom: 10px; position: relative; padding-left: 25px; 
+        }
+        .check-list li::before {
+            content: '✓'; color: var(--c-green); font-weight: 900;
+            position: absolute; left: 0; top: 0;
+        }
+
+        .contact-highlight { color: var(--c-red); font-weight: 700; text-decoration: none; }
+
+        /* --- MOBILE --- */
+        @media (max-width: 900px) {
+            .contact-wrapper { grid-template-columns: 1fr; margin-top: -40px; }
+            .map-wrapper { min-height: 300px; }
+            .form-row { grid-template-columns: 1fr; }
+            .page-header h1 { font-size: 2.5rem; }
+            .modal-body { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">
+            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            Satyam International
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="btn btn-link">Home</a>
+            <a href="admission.html" class="btn btn-cta">Admissions</a>
+        </div>
+    </nav>
+
+    <header class="page-header" id="parallaxHeader">
+        <div class="parallax-item bg-blob blob-1" data-speed="0.2"></div>
+        <div class="parallax-item bg-blob blob-2" data-speed="-0.2"></div>
+        <div class="parallax-item float-icon" data-speed="0.1" style="font-size: 6rem; top: 15%; left: 10%;">📞</div>
+        <div class="parallax-item float-icon" data-speed="-0.15" style="font-size: 8rem; top: 20%; right: 15%;">✉️</div>
+        
+        <div class="header-content">
+            <h1>Contact Us</h1>
+            <p>Have questions? We're here to help you start your journey with Satyam International.</p>
+        </div>
+    </header>
+
+    <div class="contact-wrapper">
+        
+        <div class="message-box">
+            <h2 class="box-title">Send us a Message</h2>
+            <form>
+                <div class="form-group">
+                    <label>Student Name*</label>
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email Address*</label>
+                    <input type="email" placeholder="example@mail.com" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Grade/Class*</label>
+                        <select>
+                            <option>Select</option>
+                            <option>Nursery - Grade 1</option>
+                            <option>Grade 2 - Grade 5</option>
+                            <option>Grade 6+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone*</label>
+                        <input type="tel" placeholder="+91..." required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Enquiry Type*</label>
+                    <select>
+                        <option>General Enquiry</option>
+                        <option>Admission Process</option>
+                        <option>Fees Structure</option>
+                        <option>Transport Facility</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea rows="4" placeholder="How can we assist you today?"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message 🚀</button>
+            </form>
+        </div>
+
+        <div class="map-wrapper">
+            <div class="map-frame">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4126.955469973175!2d76.95131980509947!3d15.181071859880982!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bb711b0b8d99c75%3A0x90ccdeb50cab800a!2sSatyam%20International%20School%20and%20P%20U%20College!5e0!3m2!1sen!2sin!4v1766484151280!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+
+    </div>
+
+    <footer class="school-footer">
+        Satyam International © 2025 <span>|</span> 
+        <span class="footer-link" onclick="openPrivacy()">Privacy Policy</span> <span>|</span> 
+        Contact Support
+    </footer>
+
+    <div class="modal-overlay" id="privacyModal">
+        <div class="modal-window">
+            <div class="modal-header">
+                <div class="modal-title">Privacy Policy</div>
+                <div class="close-btn" onclick="closePrivacy()">&times;</div>
+            </div>
+            <div class="modal-body">
+                
+                <p style="margin-bottom:20px; opacity:0.8;">
+                    We are committed to protecting your personal data and ensuring transparency in how we operate.
+                </p>
+
+                <div class="modal-section">
+                    <h3 class="modal-h3">Information We Collect</h3>
+                    <p>We collect information to provide better services. This includes:</p>
+                    <ul class="check-list">
+                        <li><strong>Account Details:</strong> Name, email, phone number preferences.</li>
+                        <li><strong>Student Information:</strong> Name, grade level, guardian info, emergency contacts.</li>
+                        <li><strong>Usage Logs:</strong> Data on how you interact with our services to improve performance.</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-h3">How We Use Your Data</h3>
+                    <ul class="check-list">
+                        <li>To provide, maintain, and improve our core educational programs.</li>
+                        <li>To communicate regarding updates, school events, and newsletters.</li>
+                        <li>To ensure safety and security of students and staff.</li>
+                        <li>To comply with legal obligations.</li>
+                    </ul>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-h3">Children's Privacy</h3>
+                    <p>Parents have the right to review, request deletion of, or refuse further collection of their child's information. Please contact us at:</p>
+                    <a href="mailto:kumar.jagadeesh123@gmail.com" class="contact-highlight">kumar.jagadeesh123@gmail.com</a>
+                </div>
+
+                <div class="modal-section">
+                    <h3 class="modal-h3">Your Rights</h3>
+                    <p>Depending on your location, you may have the right to access, correct, or delete your personal data. You can exercise these rights by contacting our administration office.</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Parallax Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const items = document.querySelectorAll('.parallax-item');
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+                if (scrollY < 600) {
+                    items.forEach(item => {
+                        const speed = parseFloat(item.getAttribute('data-speed'));
+                        item.style.transform = `translateY(${scrollY * speed}px)`;
+                    });
+                }
+            });
+        });
+
+        // 2. Privacy Modal Logic
+        const modal = document.getElementById('privacyModal');
+
+        function openPrivacy() {
+            modal.style.display = 'flex';
+            // Slight delay to allow display:flex to apply before adding opacity class for transition
+            setTimeout(() => {
+                modal.classList.add('active');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closePrivacy() {
+            modal.classList.remove('active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }, 300); // Match CSS transition time
+        }
+
+        // Close when clicking outside the window
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closePrivacy();
+            }
+        });
+    </script>
+
+</body>
+</html>
